@@ -1,6 +1,6 @@
 {
     "name": "mlppinv",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "id": "1facf86d-b056-4c2c-93a8-41a91d762c85",
     "formerNames": [],
     "displayName": "mlppinv: Linear Programming via Regularized Least Squares (LPPinv)",
@@ -16,7 +16,7 @@
     "dependencies": [
         {
             "name": "mclsp",
-            "compatibleVersions": ">=1.1.1",
+            "compatibleVersions": ">=1.1.2",
             "id": "a9fb73fe-0fd7-4427-b23e-3bf251188068"
         }
     ],

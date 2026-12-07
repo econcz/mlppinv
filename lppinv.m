@@ -11,8 +11,8 @@ function model = lppinv(varargin)
 %   minimum-norm least-squares compromise. This distinction matters for
 %   underdetermined, ill-conditioned and inconsistent problems.
 %
-%   mlppinv 1.1.1 implements rlppinv 3.1.0 and pylppinv 5.1.0 using the
-%   MATLAB package mclsp 1.1.1. Names are case-sensitive. All calculations
+%   mlppinv 1.1.2 implements rlppinv 3.1.0 and pylppinv 5.1.0 using the
+%   MATLAB package mclsp 1.1.2. Names are case-sensitive. All calculations
 %   use double precision. Use help clsp for the underlying solver details.
 %
 %   Constraint and bound options

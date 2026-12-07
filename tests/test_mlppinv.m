@@ -1,11 +1,11 @@
 function test_mlppinv()
-%TEST_MLPPINV Tests of mlppinv 1.1.1: a port of
+%TEST_MLPPINV Tests of mlppinv 1.1.2: a port of
 %   the tests of rlppinv 3.1.0 (tests/testthat/test-lppinv.R, itself ported
 %   from the tests of pylppinv 5.1.0), with its fixtures
 %   (private/lp_cases.m: the random problems of pylppinv with their scipy
 %   BVLS and CLARABEL references), the tests of LPPinv.jl 1.0.0 for the
 %   polish of Step 2 and the warning for rows of very different scales
-%   plus the regressions of the release checks. Requires mclsp 1.1.1 (a
+%   plus the regressions of the release checks. Requires mclsp 1.1.2 (a
 %   sibling folder is added automatically).
 here = fileparts(fileparts(mfilename('fullpath')));
 savedPath = path;
@@ -48,7 +48,7 @@ n = 0; fails = {};
     end
 close_ = @(a, b, tol) all(abs(a(:) - b(:)) <= tol);
 
-% 0. The interface of mclsp 1.1.1 (rclsp 3.1.0)
+% 0. The interface of mclsp 1.1.2 (rclsp 3.1.0)
 m = lp();
 check(isfield(m.status, 'retry') && ischar(m.status.retry), ...
       'status.retry records the solver path');
