@@ -3,6 +3,16 @@
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.1.0] – 2026-12-07
+
+Version 1.0.0 republished under a new number for MATLAB Central File Exchange, which does not accept a version twice. The code and the results are unchanged.
+
+### Changed
+
+- The version references in the help text, README and test headers name 1.1.0.
+- The documentation and the package metadata (MATLAB toolbox, conda) name mclsp 1.1.0 as the dependency.
+
+
 ## [1.0.0] – 2026-12-06
 
 First MATLAB release of Linear Programming via Regularized Least Squares based on rlppinv 3.1.0 and pylppinv 5.1.0. The preparation of version 1.0.0 — code, tests and documentation — was assisted by Claude (Anthropic), an AI assistant.
