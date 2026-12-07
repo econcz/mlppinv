@@ -1,0 +1,25 @@
+{
+    "name": "mlppinv",
+    "version": "1.1.1",
+    "id": "1facf86d-b056-4c2c-93a8-41a91d762c85",
+    "formerNames": [],
+    "displayName": "mlppinv: Linear Programming via Regularized Least Squares (LPPinv)",
+    "summary": "Linear Programming via Regularized Least Squares (LPPinv)",
+    "description": "Linear Programming via Regularized Least Squares (LPPinv) in MATLAB, built on mclsp: the implementation of rlppinv 3.1.0 and pylppinv 5.1.0. Optimization Toolbox is needed for a Step 2 fit at alpha < 1; without it, the fit warns and returns the Step 1 estimate. Written for MATLAB R2016b or later; tested on R2025b, R2026b and GNU Octave 11.3. Documentation: README.md and https://github.com/econcz/mlppinv.",
+    "provider": {
+        "name": "Ilya Bolotov",
+        "organization": "",
+        "email": "",
+        "url": "https://github.com/econcz"
+    },
+    "folders": [],
+    "dependencies": [
+        {
+            "name": "mclsp",
+            "compatibleVersions": ">=1.1.1",
+            "id": "a9fb73fe-0fd7-4427-b23e-3bf251188068"
+        }
+    ],
+    "releaseCompatibility": ">=R2016b",
+    "schemaVersion": "1.1.0"
+}

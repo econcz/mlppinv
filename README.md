@@ -1,5 +1,7 @@
 # mlppinv — Linear Programming via Regularized Least Squares for MATLAB
 
+[![View mlppinv on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/185408-mlppinv)
+
 **Linear Programming via Regularized Least Squares (LPPinv)** is a two-step estimation method that reformulates linear programs as structured least-squares problems.
 
 Based on the [Convex Least Squares Programming (CLSP)](https://github.com/econcz/mclsp "Convex Least Squares Programming") framework (MATLAB package [mclsp](https://github.com/econcz/mclsp)), LPPinv solves linear inequality, equality and bound constraints by (1) constructing a canonical constraint system and computing a pseudoinverse projection, enforcing the bounds on the variables and the signs of the inequality slacks by bounded-variable least squares, followed by (2) a convex-programming correction stage that selects, among the equally well-fitting solutions, the one closest to the pseudoinverse estimate in a Lasso, Ridge or Elastic Net sense.
@@ -8,7 +10,7 @@ LPPinv is intended for **underdetermined**, **ill-posed** and **infeasible** lin
 
 The objective `'c'` is accepted for compatibility with the Python package (and `scipy.optimize.linprog`) but is **not optimized**: LPPinv is not an LP solver (see [Example 1](#1-lppinv-vs-an-lp-solver) and [Limitations](#limitations)).
 
-Version 1.1.0 implements [rlppinv 3.1.0](https://cran.r-project.org/package=rlppinv) and [pylppinv 5.1.0](https://github.com/econcz/pylppinv) for every α using [mclsp 1.1.0](https://github.com/econcz/mclsp).
+Version 1.1.1 implements [rlppinv 3.1.0](https://cran.r-project.org/package=rlppinv) and [pylppinv 5.1.0](https://github.com/econcz/pylppinv) for every α using [mclsp 1.1.1](https://github.com/econcz/mclsp).
 
 The dedicated Ridge implementation is [mlppinvl2](https://github.com/econcz/mlppinvl2). See [Installation](#installation) for the toolbox-free paths in the full estimator and [MATLAB-Specific Differences](#matlab-specific-differences) for parity results. All calculations use double precision. See [CHANGELOG.md](CHANGELOG.md) for the release notes.
 
@@ -27,18 +29,22 @@ The dedicated Ridge implementation is [mlppinvl2](https://github.com/econcz/mlpp
 - [Warnings and Troubleshooting](#warnings-and-troubleshooting)
 - [Limitations](#limitations)
 - [MATLAB-Specific Differences](#matlab-specific-differences)
-- [What's New in 1.1.0](#whats-new-in-110)
+- [What's New in 1.1.1](#whats-new-in-111)
 - [Citing](#citing)
 - [Acknowledgments](#acknowledgments) · [Bibliography](#bibliography) · [License](#license)
 
 ## Installation
+
+In MATLAB, install mlppinv from [File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185408-mlppinv) (Add-Ons › Get Add-Ons) or by opening `mlppinv.mltbx` from the [latest release](https://github.com/econcz/mlppinv/releases/latest); either way, mclsp is installed as well. The conda channel ilyabolotov has the package `matlab-mlppinv` (`conda install -c ilyabolotov matlab-mlppinv`), with its dependencies.
+
+To use a copy of the source instead, add the folders to the path:
 
 ```matlab
 addpath('path/to/mclsp')
 addpath('path/to/mlppinv')
 ```
 
-Use MATLAB R2016b or later with [mclsp 1.1.0](https://github.com/econcz/mclsp); the release was tested on MATLAB R2026b (with the Optimization Toolbox) and R2025b (without it) and on GNU Octave 11.3, not on R2016b itself. With Optimization Toolbox, `linprog` and `quadprog` solve Step 2 and `lsqlin` is available if Step 1 reaches its pass limit. Without the toolbox, a feasible anchor is optimal for every α and the default Ridge solve can retry with dual Newton. If Lasso or Elastic Net needs a solver, the fit retains `zhat`, warns and records `fallback: ...` in `model.status.final`. This preserves the Step 1 fit; it does not certify the requested penalty optimum.
+Use MATLAB R2016b or later with [mclsp 1.1.1](https://github.com/econcz/mclsp); the release was tested on MATLAB R2026b (with the Optimization Toolbox) and R2025b (without it) and on GNU Octave 11.3, not on R2016b itself. With Optimization Toolbox, `linprog` and `quadprog` solve Step 2 and `lsqlin` is available if Step 1 reaches its pass limit. Without the toolbox, a feasible anchor is optimal for every α and the default Ridge solve can retry with dual Newton. If Lasso or Elastic Net needs a solver, the fit retains `zhat`, warns and records `fallback: ...` in `model.status.final`. This preserves the Step 1 fit; it does not certify the requested penalty optimum.
 
 ## How LPPinv Works
 
@@ -521,7 +527,9 @@ Objectives are compared in solver coordinates, including column scaling, with de
 
 The three nonunique Lasso cases were 244, 245 and 307 (Example 4). R2026b agreed with R on all Step 1 working sets and final statuses. Solver names and retries differed by backend; one Lasso polish flag differed. Both implementations warned on the two connected-row scale cases and the four one-pass cases. R2025b also produced MATLAB near-singular-matrix warnings on some toolbox-free solves. On the four one-pass cases (312–315) its residual differed from R by up to 2.90.
 
-## What's New in 1.1.0
+## What's New in 1.1.1
+
+Version 1.1.1 adds the MATLAB package definition `resources/mpackage.json` (version, identifier, release compatibility and dependencies) for MATLAB Central File Exchange and the MATLAB Package Manager (`mpminstall`), a File Exchange badge and the installation from File Exchange, the GitHub release, conda; the code and the results are unchanged. The notes of versions 1.1.0 and 1.0.0 follow.
 
 Version 1.1.0 republishes version 1.0.0 (2026-12-06) under a new number for MATLAB Central File Exchange, which does not accept a version twice; the code and the results are unchanged, and the version references in the documentation are updated. Its dependencies are mclsp 1.1.0. The notes of version 1.0.0 follow.
 
@@ -535,7 +543,7 @@ Bolotov, I. (2025). CLSP: Linear Algebra Foundations of a Modular Two-Step Conve
 
 and the version of the package you used:
 
-mlppinv, version 1.1.0: Linear Programming via Regularized Least Squares [MATLAB package]. [https://github.com/econcz/mlppinv](https://github.com/econcz/mlppinv)
+mlppinv, version 1.1.1: Linear Programming via Regularized Least Squares [MATLAB package]. [https://github.com/econcz/mlppinv](https://github.com/econcz/mlppinv)
 
 ```bibtex
 @article{bolotov2025clsp,
@@ -552,7 +560,7 @@ mlppinv, version 1.1.0: Linear Programming via Regularized Least Squares [MATLAB
 
 @manual{mlppinv,
   title   = {{mlppinv}: Linear Programming via Regularized Least Squares},
-  note    = {MATLAB package version 1.1.0},
+  note    = {MATLAB package version 1.1.1},
   url     = {https://github.com/econcz/mlppinv}
 }
 ```
