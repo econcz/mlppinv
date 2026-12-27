@@ -1,5 +1,5 @@
 function test_mlppinv()
-%TEST_MLPPINV Tests of mlppinv 1.1.2: a port of
+%TEST_MLPPINV Tests of mlppinv 1.1.4: a port of
 %   the tests of rlppinv 3.1.0 (tests/testthat/test-lppinv.R, itself ported
 %   from the tests of pylppinv 5.1.0), with its fixtures
 %   (private/lp_cases.m: the random problems of pylppinv with their scipy
